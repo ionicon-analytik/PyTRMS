@@ -854,8 +854,9 @@ class MqttClient(_MqttClientBase, _IoniClientBase):
     def iter_specdata(self, timeout_s=None, buffer_size=300):
         '''Returns an iterator over the fullcycle-data as long as it is available.
 
-        * This will wait up to `timeout_s` (or indefinitely if `None`) for a
-          measurement to start or raise a TimeoutError (default: None).
+        * This will wait up to `timeout_s` (or indefinitely if `None`, the default) for a
+          measurement to start or raise StopIteration otherwise (changed: raised
+          TimeoutError in v1.0.1 and prior!)
         * Elements will be buffered up to a maximum of `buffer_size` cycles (default: 300).
         * Cycles recorded prior to calling `next()` on the iterator may be missed,
           so ideally this should be set up before any measurement is running.
@@ -919,7 +920,8 @@ class MqttClient(_MqttClientBase, _IoniClientBase):
 
         except queue.Empty:
             assert timeout_s is not None, "this should never happen"
-            raise TimeoutError(f"no measurement running after {timeout_s} seconds")
+            log.warning(f"no measurement running after {timeout_s} seconds")
+            return  # generator's StopIteration
 
         finally:
             self._iter_specdata_queues.remove(q)
