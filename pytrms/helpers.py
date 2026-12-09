@@ -17,6 +17,21 @@ def convert_labview_to_posix(lv_time_utc, utc_offset_sec):
     return Timestamp(posix_time, unit='s', tz=tz_designator)
 
 
+def dump_transmission_txt(fp, masses, values):
+    '''Dump the given `masses` and corresponding `values` into an open file `fp`.
+
+    This is readable by the PTR-MS Viewer.
+    '''
+    if not len(masses) or len(masses) != len(values):
+        raise ValueError("transmission.txt: given masses and values must be of equal length")
+
+    formatter = lambda x: f'{x:.06f}'
+    separator = '\t'
+    newline = '\r\n'
+    fp.write(separator.join(map(formatter, masses)) + newline)
+    fp.write(separator.join(map(formatter, values)) + newline)
+
+
 def parse_presets_file(presets_file):
     '''Load a `presets_file` as XML-tree and interpret the "OP_Mode" of this `Composition`.
 
