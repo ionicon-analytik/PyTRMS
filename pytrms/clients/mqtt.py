@@ -343,6 +343,10 @@ def follow_act_set_values(client, self, msg):
 
     try:
         server, kind, parID = msg.topic.split('/')
+        if not parID:
+            # Note: the infamous "none" shall be ignored
+            return
+
         if server == "DataCollection":
             # Note: this topic doesn't strictly follow the convention and is handled separately
             if kind != "Set":

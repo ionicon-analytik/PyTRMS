@@ -19,7 +19,7 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 17	FC_Custom_8	DBL	RW	PTR-Instrument	PTR_Write		FC Custom 8			F			
 18	FC_Custom_9	DBL	RW	PTR-Instrument	PTR_Write		FC Custom 9			F			
 19	FC_Custom_10	DBL	RW	PTR-Instrument	PTR_Write		FC Custom 10			F			
-20	Flowmeter_1(Addr8)	DBL	R	PTR-Instrument	PTR_Write		Flowmeter 1			T			
+20	Flowmeter_1	DBL	R	PTR-Instrument	PTR_Write		Flowmeter 1			T			
 21	Flowmeter_2	DBL	R	PTR-Instrument	PTR_Write		Flowmeter 2			T			
 22	Flowmeter_3	DBL	R	PTR-Instrument	PTR_Write		Flowmeter 3			T			
 23	Flowmeter_4	DBL	R	PTR-Instrument	PTR_Write		Flowmeter 4			T			
@@ -35,9 +35,9 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 33	DPS_Udx_Uql	DBL	RW	PTR-Instrument	PTR_Write		Uf	V		F	0	1000	
 34	DPS_Unc	DBL	RW	PTR-Instrument	PTR_Write		Unc	V		F			
 35	DPS_Ihc	DBL	RW	PTR-Instrument	PTR_Write		Ihc	mA		F	0	15	
-36	DPS_IhcOnOff	BOOL	RW	PTR-Instrument	PTR_Write		Ihc_OnOff			F			
-37	DPS_Pdrift_Ctrl_OnOff	BOOL	RW	PTR-Instrument	PTR_Write		p-drift controlled			F			
-38	DPS_Pdrift_Ctrl_Val	DBL	RW	PTR-Instrument	PTR_Write		p-Drift			F	0	5	
+36	DPS_IhcOnOff	BOOL	W	PTR-Instrument	PTR_Write		Ihc_OnOff			F			
+37	DPS_Pdrift_Ctrl_OnOff	BOOL	W	PTR-Instrument	PTR_Write		p-drift controlled			F			
+38	DPS_Pdrift_Ctrl_Val	DBL	W	PTR-Instrument	PTR_Write		p-Drift			F	0	5	
 39	SourceValve	DBL	RW	PTR-Instrument	PTR_Write		Source Valve			F			
 40	PrimionIdx	I32	RW	PTR-Instrument	PTR_Write		Prim Ion Idx			F			
 41	E_N	DBL	R	PTR-Instrument			E/N	Td		F			
@@ -46,7 +46,7 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 44	SmartGAS2_Conc	DBL	R	PTR-Instrument			Conz2 SG			T			
 45	SmartGAS3_Conc	DBL	R	PTR-Instrument			Conz3 SG			T			
 46	DPS_IncMeasure			PTR-Instrument			Inc			F			
-47	DPS_Uhc	DBL	RW	PTR-Instrument	PTR_Write		Uhc	V		F			
+47	DPS_Uhc	DBL	R	PTR-Instrument	PTR_Write		Uhc	V		F			
 48	WaterLevel	DBL	R	PTR-Instrument			Water Level	ml		F			
 49	IonSourceOnTime	DBL	R	PTR-Instrument			Ion Source On Time	d		F			
 50	Press_Foreline	DBL	R	PTR-Instrument			p-Foreline	mbar		F			
@@ -64,7 +64,7 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 62	T-Opt1	DBL	RW	PTR-Instrument	PTR_Write		T-Opt1	°C		F	0	600	
 63	T-Opt2	DBL	RW	PTR-Instrument	PTR_Write		T-Opt2	°C		F	0	600	
 64	Spare_64 									F			
-65	MPV_Dir	ARRAY_OF_U8	RW	PTR-Instrument	PTR_Write		MPV Dir			F			
+65	MPV_Dir	ARRAY_OF_U8	W	PTR-Instrument	PTR_Write		MPV Dir			F			
 66	MPV_Pos	ARRAY_OF_U8	RW	PTR-Instrument	PTR_Write		MPV Pos			F			
 67	MPV_Dir_1	U8		PTR-Instrument	PTR_Write		MPV Dir			T	0	9	
 68	MPV_Dir_2	U8		PTR-Instrument	PTR_Write		MPV Dir2			T	0	9	
@@ -75,8 +75,8 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 73	DPS_Uf	DBL	RW	PTR-Instrument	PTR_Write		Uf	V		F	0	180	
 74	DPS_U1	DBL	RW	PTR-Instrument	PTR_Write		UF1	V		F	0	35	
 75	DPS_U2	DBL	RW	PTR-Instrument	PTR_Write		UF2	V		F	0	35	
-76	DPS_IhcOnOff_Neg	BOOL	RW	PTR-Instrument	PTR_Write		Ihc_OnOff_Neg			F			
-77	Device_Ionmode	I32	RW	PTR-Instrument			Ionmode			F	0	1	
+76	DPS_IhcOnOff_Neg	BOOL	W	PTR-Instrument	PTR_Write		Ihc_OnOff_Neg			F			
+77	Device_Ionmode	I32	W	PTR-Instrument			Ionmode			F	0	1	
 78	Spare_78 									F			
 79	Spare_79 									F			
 80	OP_Mode	I32	RW	PTR-Instrument	PTR_Write		OP Mode			F			
@@ -88,7 +88,7 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 86	DPS_U1_Neg	DBL	RW	PTR-Instrument	PTR_Write		UF1_Neg	V		F	0	35	
 87	DPS_U2_Neg	DBL	RW	PTR-Instrument	PTR_Write		UF2_Neg	V		F	0	20	
 88	DPS_Ihc_Neg	DBL	RW	PTR-Instrument	PTR_Write		Ihc_Neg	mA		F	0	15	
-89	DPS_Uhc_Neg	DBL	RW	PTR-Instrument	PTR_Write		Uhc_Neg	V		F			
+89	DPS_Uhc_Neg	DBL	R	PTR-Instrument	PTR_Write		Uhc_Neg	V		F			
 90	AI1	DBL	R	PTR-Instrument			AI1			T			
 91	AI2	DBL	R	PTR-Instrument			AI2			T			
 92	AI3	DBL	R	PTR-Instrument			AI3			T			
@@ -158,7 +158,7 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 156	TransmissionIdx	I32	RW	PTR-Instrument	PTR_Write					F			
 157	TDC_PowerOnOff	BOOL	RW	PTR-Instrument			TDC Power			F			
 158	TPS_Lens	ARRAY_OF_DBL	RW	TOFSupply			Lens	V		F	0	300	
-159	TPS_Lens_OnOff	ARRAY_OF_BOOL	RW	TOFSupply			Lens_OnOff	V		F			
+159	TPS_Lens_OnOff	ARRAY_OF_BOOL	W	TOFSupply			Lens_OnOff	V		F			
 160	TPS_Lens1	DBL	RW	TOFSupply	TOFSupply_Write		Lens1	V		F	0	300	
 161	TPS_Lens2	DBL	RW	TOFSupply	TOFSupply_Write		Lens2	V		F	0	300	
 162	TPS_Lens3	DBL	RW	TOFSupply	TOFSupply_Write		Lens3	V		F	0	300	
@@ -280,16 +280,16 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 278	TPS_I-MCP F	DBL	R	TOFSupply			I-MCP Front	µA		F			
 279	TPS_I-MCP B	DBL	R	TOFSupply			I-MCP Back	µA		F			
 280	TPS_LensesEn	BOOL	RW	TOFSupply			Lenses_OnOff			F			
-281	TPS_Push_L_En	BOOL	RW	TOFSupply			Push Low_OnOff			F			
-282	TPS_Push_H_En	BOOL	RW	TOFSupply			Push High_OnOff			F			
-283	TPS_Pull_L_En	BOOL	RW	TOFSupply			Pull Low_OnOff			F			
-284	TPS_Pull_H_En	BOOL	RW	TOFSupply			Pull High_OnOff			F			
-285	TPS_Grid_En	BOOL	RW	TOFSupply			Grid_OnOff			F			
-286	TPS_Cage_En	BOOL	RW	TOFSupply			Cage_OnOff			F			
-287	TPS_ReflGrid_En	BOOL	RW	TOFSupply			Refl Grid_OnOff			F			
-288	TPS_ReflBack_En	BOOL	RW	TOFSupply			Refl Back_OnOff			F			
-289	TPS_MCP_F_En	BOOL	RW	TOFSupply			MCP Front_OnOff			F			
-290	TPS_MCP_B_En	BOOL	RW	TOFSupply			MCP Back_OnOff			F			
+281	TPS_Push_L_En	BOOL	W	TOFSupply			Push Low_OnOff			F			
+282	TPS_Push_H_En	BOOL	W	TOFSupply			Push High_OnOff			F			
+283	TPS_Pull_L_En	BOOL	W	TOFSupply			Pull Low_OnOff			F			
+284	TPS_Pull_H_En	BOOL	W	TOFSupply			Pull High_OnOff			F			
+285	TPS_Grid_En	BOOL	W	TOFSupply			Grid_OnOff			F			
+286	TPS_Cage_En	BOOL	W	TOFSupply			Cage_OnOff			F			
+287	TPS_ReflGrid_En	BOOL	W	TOFSupply			Refl Grid_OnOff			F			
+288	TPS_ReflBack_En	BOOL	W	TOFSupply			Refl Back_OnOff			F			
+289	TPS_MCP_F_En	BOOL	W	TOFSupply			MCP Front_OnOff			F			
+290	TPS_MCP_B_En	BOOL	W	TOFSupply			MCP Back_OnOff			F			
 291	TPS_SetFullFile	STRING	RW	TOFSupply						F			
 292	TPS_Lens8	DBL	RW	TOFSupply	TOFSupply_Write		Lens8	V		F	0	300	
 293	TPS_Lens9	DBL	RW	TOFSupply	TOFSupply_Write		Lens9	V		F	0	300	
@@ -316,25 +316,25 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 314	GC1_InjectTimeSet	DBL	RW	PTR-Instrument			GC Injecttime Set	s		F	0	500	
 315	GC1_MeasureTimeSet	DBL	RW	PTR-Instrument			GC Measuretime Set	s		F	0	500	
 316	GC1_FC4GCset	DBL	RW	PTR-Instrument			GC FC set			F			
-317	GC2_Enable	BOOL	RW	PTR-Instrument			GC2 Enable			F			
-318	GC2_StartRamp	BOOL	RW	PTR-Instrument			GC2 Start Ramp			F			
-319	GC2_StartConstantTemperature	BOOL	RW	PTR-Instrument			GC2 Start Temp			F			
-320	GC2_InjectTime	DBL	RW	PTR-Instrument			GC2 Inject Time Set	s		F	0	500000	
-321	GC2_ConstantTemperature	DBL	RW	PTR-Instrument			GC2 Temp Set			F	0	280	
+317	GC2_Enable	BOOL	W	PTR-Instrument			GC2 Enable			F			
+318	GC2_StartRamp	BOOL	W	PTR-Instrument			GC2 Start Ramp			F			
+319	GC2_StartConstantTemperature	BOOL	W	PTR-Instrument			GC2 Start Temp			F			
+320	GC2_InjectTime	DBL	W	PTR-Instrument			GC2 Inject Time Set	s		F	0	500000	
+321	GC2_ConstantTemperature	DBL	W	PTR-Instrument			GC2 Temp Set			F	0	280	
 322	GC2_FC	DBL	RW	PTR-Instrument			FC GC			F			
 323	GC2_FC_Makeup	DBL	RW	PTR-Instrument			FC FastGC Makeup			F			
 324	GC2_FC_Ri	DBL	RW	PTR-Instrument			FC FastGC Ri			F			
-325	GC2_Wire_Temperature	DBL	RW	PTR-Instrument			GC2 Wire Temperature	°C		F			
-326	GC2_Case_Temperature	DBL	RW	PTR-Instrument			GC2 Case Temperature	°C		F			
-327	GC2_ValveOn	BOOL	RW	PTR-Instrument			GC2 Valve_OnOff			F			
-328	GC2_State	I32	RW	PTR-Instrument			GC2 State			F			
+325	GC2_Wire_Temperature	DBL	R	PTR-Instrument			GC2 Wire Temperature	°C		F			
+326	GC2_Case_Temperature	DBL	R	PTR-Instrument			GC2 Case Temperature	°C		F			
+327	GC2_ValveOn	BOOL	R	PTR-Instrument			GC2 Valve_OnOff			F			
+328	GC2_State	I32	R	PTR-Instrument			GC2 State			F			
 329	EC_Funnel_Offset	DBL	RW	PTR-Instrument			Funnel Offset	V		F			
-330	EC_Hex_OnOff	ARRAY_OF_BOOL	RW	PTR-Instrument			Hex_OnOff			F			
+330	EC_Hex_OnOff	ARRAY_OF_BOOL	W	PTR-Instrument			Hex_OnOff			F			
 331	EC_Hex_Frequency	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Freq	Hz		F	0	10000000	
 332	EC_Hex_Amplitude	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Ampl			F	0	100	
 333	EC_Hex_Offset	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Offset	V		F	0	20	
-334	EC_Hex_OffsPositive	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Offset Pol			F			
-335	EC_Funnel_OnOff	ARRAY_OF_BOOL	RW	PTR-Instrument			Funnel_OnOff			F			
+334	EC_Hex_OffsPositive	ARRAY_OF_BOOL	W	PTR-Instrument			Hex Offset Pol			F			
+335	EC_Funnel_OnOff	ARRAY_OF_BOOL	W	PTR-Instrument			Funnel_OnOff			F			
 336	EC_Funnel_Frequency	ARRAY_OF_DBL	RW	PTR-Instrument			Funnel Freq	Mhz		F			
 337	EC_Funnel_Amplitude	ARRAY_OF_DBL	RW	PTR-Instrument			Funnel Ampl			F			
 338	EC_Funnel_U1	ARRAY_OF_DBL	RW	PTR-Instrument			Funnel U1	V		F	0	20	
@@ -342,7 +342,7 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 340	EC_TemperatureValue	DBL	RW	PTR-Instrument						F			
 341	EC_TemperatureMode	DBL	RW	PTR-Instrument						F			
 342	EC_TemperaturePID	DBL	RW	PTR-Instrument						F			
-343	Spare343									F			
+343	EC_Hex_State	ARRAY_OF_I32	R	PTR-Instrument			Hex_State			F			
 344	ACQ_SRV_Schedule_Clear	BOOL	W	DataCollection						F			
 345	ACQ_SRV_Schedule	STRUCT	R	DataCollection						F			
 346	ACQ_SRV_PeakTableFile	STRING	RW	DataCollection						F			
@@ -367,20 +367,20 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 365	EC_RFSup_Phase-3	DBL	RW	PTR-Instrument			Phase-3			F	0	360	
 366	EC_RFSup_E_Over_N	DBL	R	PTR-Instrument						F			
 367	EC_RFSup_PresetIdx	DBL	RW	PTR-Instrument						F			
-368	Spare368									F			
-369	Spare369									F			
+368	EC_Funnel_State	ARRAY_OF_I32	R	PTR-Instrument			Funnel_State			F			
+369	EC_Funnel_OffsPositive	ARRAY_OF_BOOL	W	PTR-Instrument			Funnel Offset Pol			F			
 370	EC_Hex_PresetIdx	DBL	RW	PTR-Instrument						F			
 371	EC_FC_PresetIdx	DBL	RW	PTR-Instrument						F			
 372	EC_Xtras_AO_PresetIdx	DBL	RW	PTR-Instrument						F			
 373	EC_Xtras_DO_PresetIdx	DBL	RW	PTR-Instrument						F			
 374	FSM_URV	DBL	RW	PTR-Instrument			URV	V		F	0	60	
-375	FSM_URVOnOff	BOOL	RW	PTR-Instrument			URV_OnOff			F			
+375	FSM_URVOnOff	BOOL	W	PTR-Instrument			URV_OnOff			F			
 376	FSM_UFunnel	DBL	RW	PTR-Instrument			UFunnel	V		F	0	180	
-377	FSM_UFunnelOnOff	BOOL	RW	PTR-Instrument			UFunnel_OnOff			F			
+377	FSM_UFunnelOnOff	BOOL	W	PTR-Instrument			UFunnel_OnOff			F			
 378	FSM_UF1	DBL	RW	PTR-Instrument			UF1	V		F	0	35	
-379	FSM_UF1OnOff	BOOL	RW	PTR-Instrument			UF1_OnOff			F			
+379	FSM_UF1OnOff	BOOL	W	PTR-Instrument			UF1_OnOff			F			
 380	FSM_UF2	DBL	RW	PTR-Instrument			UF2	V		F	0	20	
-381	FSM_UF2OnOff	BOOL	RW	PTR-Instrument			UF2_OnOff			F			
+381	FSM_UF2OnOff	BOOL	W	PTR-Instrument			UF2_OnOff			F			
 382	Spare382									F			
 383	Spare383									F			
 384	Capno5_CurrentCO2	DBL	R	Capno5			CO2			F			
@@ -451,10 +451,10 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 449	ADDON_MPV2	DBL	RW	ADDON			Add. MPV 2			T			
 450	ADDON_MPV3	DBL	RW	ADDON			Add. MPV 3			T			
 451	ADDON_MPV4	DBL	RW	ADDON			Add. MPV 4			T			
-452	PTR3_DCS_Idrift	DBL	RW	PTR-Instrument			Idrift	mA		F			
-453	PTR3_DCS_Ifunnel	DBL	RW	PTR-Instrument			Ifunnel	mA		F			
-454	PTR3_DCS_I1_ring	DBL	RW	PTR-Instrument			I1 ring	mA		F			
-455	PTR3_DCS_I2_ring	DBL	RW	PTR-Instrument			I2 ring	mA		F			
+452	PTR3_DCS_Idrift	DBL	R	PTR-Instrument			Idrift	mA		F			
+453	PTR3_DCS_Ifunnel	DBL	R	PTR-Instrument			Ifunnel	mA		F			
+454	PTR3_DCS_I1_ring	DBL	R	PTR-Instrument			I1 ring	mA		F			
+455	PTR3_DCS_I2_ring	DBL	R	PTR-Instrument			I2 ring	mA		F			
 456	Spare456									F			
 457	Spare457									F			
 458	Spare458									F			
@@ -490,11 +490,11 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 488	PTR3_DCS_U2_ring	DBL	RW	PTR-Instrument			U2 ring	V		F	0	30	
 489	PTR_Source_PresetIdx	DBL	RW	PTR-Instrument						F			
 490	PTR_DCS_Preset_Idx	DBL	RW	PTR-Instrument						F			
-491	PTR3_Source_Is	ARRAY_OF_DBL	RW	PTR-Instrument			Is	mA		F			
-492	PTR3_Source_Isd	ARRAY_OF_DBL	RW	PTR-Instrument			Isd	mA		F			
-493	PTR3_Source_Iso	ARRAY_OF_DBL	RW	PTR-Instrument			Iso	mA		F			
-494	PTR3_DCS_Iinlet	DBL	RW	PTR-Instrument			Iinlet	mA		F			
-495	PTR3_DCS_Itex	DBL	RW	PTR-Instrument			Itex	mA		F			
+491	PTR3_Source_Is	ARRAY_OF_DBL	R	PTR-Instrument			Is	mA		F			
+492	PTR3_Source_Isd	ARRAY_OF_DBL	R	PTR-Instrument			Isd	mA		F			
+493	PTR3_Source_Iso	ARRAY_OF_DBL	R	PTR-Instrument			Iso	mA		F			
+494	PTR3_DCS_Iinlet	DBL	R	PTR-Instrument			Iinlet	mA		F			
+495	PTR3_DCS_Itex	DBL	R	PTR-Instrument			Itex	mA		F			
 496	Spare496									F			
 497	SpecFullMassCal	BOOL	W	DataCollection						F			
 498	DLG_SisTool		W							F			
@@ -669,10 +669,10 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 667	CommonScheduledCMD	STRING	W	IC_Command			CommonScheduledCommand			F			
 668	spare668									F			
 669	spare669									F			
-670	FUS_SRC_IQ	ARRAY_OF_DBL	R				Fusion Source IQ	mA		F	0	10	
+670	FUS_SRC_IQ	ARRAY_OF_DBL	RW				Fusion Source IQ	mA		F	0	10	
 671	FUS_SRC_US	ARRAY_OF_DBL	RW				Fusion Source US	V		F	0	180	
 672	FUS_SRC_UL	ARRAY_OF_DBL	RW				Fusion Source UL	V		F	0	180	
-673	FUS_SRC_UQ	ARRAY_OF_DBL	RW				Fusion Source UQ	V		F			
+673	FUS_SRC_UQ	ARRAY_OF_DBL	R				Fusion Source UQ	V		F			
 674	spare674									F			
 675	FUS_DC_UInlet	DBL	RW					V		F	0	180	
 676	FUS_DC_U1	DBL	RW					V		F	0	20	
@@ -681,13 +681,13 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 679	FUS_DC_U4	DBL	RW					V		F	0	20	
 680	FUS_DC_U5	DBL	RW					V		F	0	20	
 681	FUS_DC_UF2	DBL	RW				UF2	V		F	0	1000	
-682	FUS_SRC_IQ_OnOff	ARRAY_OF_BOOL	RW				Fusion Source IQ_OnOff			F			
-683	EC_Hex_OnOff_Neg	ARRAY_OF_BOOL	RW	PTR-Instrument			Hex_OnOff_Neg			F			
+682	FUS_SRC_IQ_OnOff	ARRAY_OF_BOOL	W				Fusion Source IQ_OnOff			F			
+683	EC_Hex_OnOff_Neg	ARRAY_OF_BOOL	W	PTR-Instrument			Hex_OnOff_Neg			F			
 684	EC_Hex_Frequency_Neg	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Freq_Neg	Hz		F	0	10000000	
 685	EC_Hex_Amplitude_Neg	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Ampl_Neg			F	0	100	
 686	EC_Hex_Offset_Neg	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Offset_Neg	V		F	0	20	
-687	EC_Hex_OffsPositive_Neg	ARRAY_OF_DBL	RW	PTR-Instrument			Hex Offset Pol_Neg			F			
-688	spare688									F			
+687	EC_Hex_OffsPositive_Neg	ARRAY_OF_BOOL	W	PTR-Instrument			Hex Offset Pol_Neg			F			
+688	EC_Hex_State_Neg	ARRAY_OF_I32	R	PTR-Instrument			Hex_State_Neg			F			
 689	spare689									F			
 690	AUTO_StepSwitchTime1									F			
 691	AUTO_StepSwitchTime2									F			
@@ -746,7 +746,7 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 744	spare744									F			
 745	spare745									F			
 746	AO	ARRAY_OF_DBL	RW				AO			F	-99999	99999	
-747	DO	ARRAY_OF_BOOL	RW				DO			F			
+747	DO	ARRAY_OF_BOOL	W				DO			F			
 748	AI	ARRAY_OF_DBL	R				AI			F			
 749	DI	ARRAY_OF_BOOL	R				DI			F			
 750	Temp	ARRAY_OF_DBL	RW				Temperature	°C		F			
@@ -762,41 +762,41 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 760	PresetNames	ARRAY_OF_STRING	R	PTR-Instrument						F			
 761	PresetName	STRING	RW	PTR-Instrument						F			
 762	TPS_W_Lens	ARRAY_OF_DBL	RW	TOFSupply	TOFSupply_Write		Lens	V		F	0	300	
-763	spare763									F			
+763	PresetIdx	I32	W	PTR-Instrument			Preset Index			F			
 764	spare764									F			
 765	spare765									F			
 766	spare766									F			
 767	spare767									F			
 768	spare768									F			
-769	TPS_W_Lens_OnOff	ARRAY_OF_BOOL	RW	TOFSupply	TOFSupply_Write		Lens_OnOff			F			
+769	TPS_W_Lens_OnOff	ARRAY_OF_BOOL	W	TOFSupply	TOFSupply_Write		Lens_OnOff			F			
 770	spare770									F			
 771	spare771									F			
 772	spare772									F			
 773	spare773									F			
 774	spare774									F			
 775	spare775									F			
-776	TPS_W_Grid_En	BOOL	RW	TOFSupply			Grid_OnOff			F			
-777	TPS_W_Cage_En	BOOL	RW	TOFSupply			Cage_OnOff			F			
-778	TPS_W_Refl_Grid_En	ARRAY_OF_BOOL	RW	TOFSupply			Refl Grid_OnOff			F			
-779	TPS_W_Refl_Back_En	ARRAY_OF_BOOL	RW	TOFSupply			Refl Back_OnOff			F			
+776	TPS_W_Grid_En	BOOL	W	TOFSupply			Grid_OnOff			F			
+777	TPS_W_Cage_En	BOOL	W	TOFSupply			Cage_OnOff			F			
+778	TPS_W_Refl_Grid_En	ARRAY_OF_BOOL	W	TOFSupply			Refl Grid_OnOff			F			
+779	TPS_W_Refl_Back_En	ARRAY_OF_BOOL	W	TOFSupply			Refl Back_OnOff			F			
 780	spare780									F			
 781	spare781									F			
 782	spare782									F			
 783	spare783									F			
 784	TPS_Comp_L	DBL	RW	TOFSupply			Comp Low	V		F	0	500	
 785	TPS_I-Comp_L	DBL	R	TOFSupply			I-Comp Low	mA		F			
-786	TPS_Comp_L_En	BOOL	RW	TOFSupply			Comp Low_OnOff			F			
+786	TPS_Comp_L_En	BOOL	W	TOFSupply			Comp Low_OnOff			F			
 787	TPS_Comp_H	DBL	RW	TOFSupply			Comp High	V		F	0	2000	
 788	TPS_I-Comp_H	DBL	R	TOFSupply			I-Comp High	mA		F			
-789	TPS_Comp_H_En	BOOL	RW	TOFSupply			Comp High_OnOff			F			
+789	TPS_Comp_H_En	BOOL	W	TOFSupply			Comp High_OnOff			F			
 790	TPS_Comp_L_Neg	DBL	RW	TOFSupply			Comp Low_Neg	V		F	0	2000	
 791	TPS_I-Comp_L_Neg	DBL	R	TOFSupply			I-Comp Low_Neg	mA		F			
-792	TPS_Comp_L_Neg_En	BOOL	RW	TOFSupply			Comp Low_OnOff_Neg			F			
+792	TPS_Comp_L_Neg_En	BOOL	W	TOFSupply			Comp Low_OnOff_Neg			F			
 793	TPS_Comp_H_Neg	DBL	RW	TOFSupply			Comp High_Neg	V		F	0	2000	
 794	TPS_I-Comp_H_Neg	DBL	R	TOFSupply			I-Comp High_Neg	mA		F			
-795	TPS_Comp_H_Neg_En	BOOL	RW	TOFSupply			Comp High_OnOff_Neg			F			
+795	TPS_Comp_H_Neg_En	BOOL	W	TOFSupply			Comp High_OnOff_Neg			F			
 796	TPS_Lens_Neg	ARRAY_OF_DBL	RW	TOFSupply			Lens_Neg	V		F	0	300	
-797	TPS_Lens_Neg_OnOff	ARRAY_OF_BOOL	RW	TOFSupply			Lens_OnOff_Neg	V		F			
+797	TPS_Lens_Neg_OnOff	ARRAY_OF_BOOL	W	TOFSupply			Lens_OnOff_Neg	V		F			
 798	PWM_ControlMode	ARRAY_OF_BOOL	R				Control Mode			F			
 799	spare799									F			
 800	SEQU_StepNumber	I32	RW	Sequencer						F			
@@ -810,41 +810,41 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 808	TPS_Push_H_Neg	DBL	RW	TOFSupply			Push High_Neg	V		F	0	2000	
 809	TPS_Pull_L_Neg	DBL	RW	TOFSupply			Pull Low_Neg	V		F	0	2000	
 810	TPS_Pull_H_Neg	DBL	RW	TOFSupply			Pull High_Neg	V		F	0	2000	
-811	TPS_Push_L_Neg_En	BOOL	RW	TOFSupply			Push Low OnOff_Neg			F			
-812	TPS_Push_H_Neg_En	BOOL	RW	TOFSupply			Push High OnOff_Neg			F			
-813	TPS_Pull_L_Neg_En	BOOL	RW	TOFSupply			Pull Low OnOff_Neg			F			
-814	TPS_Pull_H_Neg_En	BOOL	RW	TOFSupply			Pull High OnOff_Neg			F			
+811	TPS_Push_L_Neg_En	BOOL	W	TOFSupply			Push Low OnOff_Neg			F			
+812	TPS_Push_H_Neg_En	BOOL	W	TOFSupply			Push High OnOff_Neg			F			
+813	TPS_Pull_L_Neg_En	BOOL	W	TOFSupply			Pull Low OnOff_Neg			F			
+814	TPS_Pull_H_Neg_En	BOOL	W	TOFSupply			Pull High OnOff_Neg			F			
 815	TPS_Grid_Neg	DBL	RW	TOFSupply			Grid_Neg	V		F	0	4000	
 816	TPS_I-Grid_Neg	DBL	R	TOFSupply			I-Grid_Neg	µA		F			
-817	TPS_Grid_Neg_En	BOOL	RW	TOFSupply			Grid_OnOff_Neg			F			
+817	TPS_Grid_Neg_En	BOOL	W	TOFSupply			Grid_OnOff_Neg			F			
 818	TPS_Cage_Neg	DBL	RW	TOFSupply			Cage_Neg	V		F	0	10000	
 819	TPS_I-Cage_Neg	DBL	R	TOFSupply			I-Cage_Neg	µA		F			
-820	TPS_Cage_Neg_En	BOOL	RW	TOFSupply			Cage_OnOff_Neg			F			
+820	TPS_Cage_Neg_En	BOOL	W	TOFSupply			Cage_OnOff_Neg			F			
 821	TPS_Refl_Grid_Neg	DBL	RW	TOFSupply			Refl Grid_Neg	V		F	0	2000	
 822	TPS_I-Refl_Grid_Neg	DBL	R	TOFSupply			I-Refl Grid_Neg	µA		F			
-823	TPS_Refl_Grid_Neg_En	BOOL	RW	TOFSupply			Refl Grid_OnOff_Neg			F			
+823	TPS_Refl_Grid_Neg_En	BOOL	W	TOFSupply			Refl Grid_OnOff_Neg			F			
 824	TPS_Refl_Back_Neg	DBL	RW	TOFSupply			Refl Back_Neg	V		F	0	2000	
 825	TPS_I-Refl_Back_Neg	DBL	R	TOFSupply			I-Refl Back_Neg	µA		F			
-826	TPS_Refl_Back_Neg_En	BOOL	RW	TOFSupply			Refl Back_OnOff_Neg			F			
+826	TPS_Refl_Back_Neg_En	BOOL	W	TOFSupply			Refl Back_OnOff_Neg			F			
 827	TPS_MCP_F_Neg	DBL	RW	TOFSupply			MCP Front_Neg	V		F	0	10000	
-828	TPS_MCP_F_Neg_En	BOOL	RW	TOFSupply			MCP Front_OnOff_Neg			F			
+828	TPS_MCP_F_Neg_En	BOOL	W	TOFSupply			MCP Front_OnOff_Neg			F			
 829	TPS_I-MCP_F_Neg	DBL	R	TOFSupply			I-MCP Front_Neg	µA		F			
 830	TPS_MCP_B_Neg	DBL	RW	TOFSupply			MCP Back_Neg	V		F	0	4000	
-831	TPS_MCP_B_Neg_En	BOOL	RW	TOFSupply			MCP Back_OnOff_Neg			F			
+831	TPS_MCP_B_Neg_En	BOOL	W	TOFSupply			MCP Back_OnOff_Neg			F			
 832	TPS_I-MCP_B	DBL	R	TOFSupply			I-MCP Back	µA		F			
-833	TPS_Refl_Grid_En	BOOL	RW	TOFSupply			Refl Grid_OnOff			F			
-834	TPS_Refl_Back_En	BOOL	RW	TOFSupply			Refl Back_OnOff			F			
-835	DPS_UsOnOff	BOOL	RW	PTR-Instrument			Us_OnOff			F			
-836	DPS_UsoOnOff	BOOL	RW	PTR-Instrument			Uso_OnOff			F			
-837	DPS_UdriftOnOff	BOOL	RW	PTR-Instrument			Udrift_OnOff			F			
-838	DPS_UfOnOff	BOOL	R	PTR-Instrument			Uf_OnOff			F			
-839	DPS_U1OnOff	BOOL	R	PTR-Instrument			UF1_OnOff			F			
-840	DPS_U2OnOff	BOOL	R	PTR-Instrument			UF2_OnOff			F			
-841	DPS_Us_NegOnOff	BOOL	R	PTR-Instrument			Us_OnOff_Neg			F			
-842	DPS_Udrift_NegOnOff	BOOL	R	PTR-Instrument			Udrift_OnOff_Neg			F			
-843	DPS_Uf_NegOnOff	BOOL	R	PTR-Instrument			Uf_OnOff_Neg			F			
-844	DPS_U1_NegOnOff	BOOL	R	PTR-Instrument			UF1_OnOff_Neg			F			
-845	DPS_U2_NegOnOff	BOOL	R	PTR-Instrument			UF2_OnOff_Neg			F			
+833	TPS_Refl_Grid_En	BOOL	W	TOFSupply			Refl Grid_OnOff			F			
+834	TPS_Refl_Back_En	BOOL	W	TOFSupply			Refl Back_OnOff			F			
+835	DPS_UsOnOff	BOOL	W	PTR-Instrument			Us_OnOff			F			
+836	DPS_UsoOnOff	BOOL	W	PTR-Instrument			Uso_OnOff			F			
+837	DPS_UdriftOnOff	BOOL	W	PTR-Instrument			Udrift_OnOff			F			
+838	DPS_UfOnOff	BOOL	W	PTR-Instrument			Uf_OnOff			F			
+839	DPS_U1OnOff	BOOL	W	PTR-Instrument			UF1_OnOff			F			
+840	DPS_U2OnOff	BOOL	W	PTR-Instrument			UF2_OnOff			F			
+841	DPS_Us_NegOnOff	BOOL	W	PTR-Instrument			Us_OnOff_Neg			F			
+842	DPS_Udrift_NegOnOff	BOOL	W	PTR-Instrument			Udrift_OnOff_Neg			F			
+843	DPS_Uf_NegOnOff	BOOL	W	PTR-Instrument			Uf_OnOff_Neg			F			
+844	DPS_U1_NegOnOff	BOOL	W	PTR-Instrument			UF1_OnOff_Neg			F			
+845	DPS_U2_NegOnOff	BOOL	W	PTR-Instrument			UF2_OnOff_Neg			F			
 846	DTS550_SwitchingInProgress	BOOL	R	PTR-Instrument			DTS550 Switching			F			
 847	TPS_SwitchingInProgress	BOOL	R	TOFSupply			TPS Switching			F			
 848	TPS_I-Push_L_Neg	DBL	R	TOFSupply			I-Push Low_Neg	mA		F			
@@ -869,15 +869,16 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 867	Slim_V_LGD	DBL	RW	PTR-Instrument			V_LGD	V		F	0	50	
 868	Slim_V_TGD	DBL	RW	PTR-Instrument			V_TGD	V		F	0	50	
 869	Slim_V_Guard_TGS	DBL	RW	PTR-Instrument			V_Guard	V		F	0	50	
-870	Slim_V_P_TW_En	BOOL	RW	PTR-Instrument			V_P_TW_OnOff			F			
-871	Slim_V_N_TW_En	BOOL	RW	PTR-Instrument			V_N_TW_OnOff			F			
-872	Slim_V_P_TWX_En	BOOL	RW	PTR-Instrument			V_P_TWX_OnOff			F			
-873	Slim_V_N_TWX_En	BOOL	RW	PTR-Instrument			V_N_TWX_OnOff			F			
-874	Slim_V_SGS_En	BOOL	RW	PTR-Instrument			V_SGS_OnOff			F			
-875	Slim_V_SGD_En	BOOL	RW	PTR-Instrument			V_SGD_OnOff			F			
-876	Slim_V_IG_En	BOOL	RW	PTR-Instrument			V_IG_OnOff			F			
-877	Slim_V_TG_En	BOOL	RW	PTR-Instrument			V_TG_OnOff			F			
-878	Slim_V_LGS_En	BOOL	RW	PTR-Instrument			V_LGS_OnOff			F			
-879	Slim_V_LGD_En	BOOL	RW	PTR-Instrument			V_LGD_OnOff			F			
-880	Slim_V_TGD_En	BOOL	RW	PTR-Instrument			V_TGD_OnOff			F			
-881	Slim_V_Guard_TGS_En	BOOL	RW	PTR-Instrument			V_Guard_OnOff			F			
+870	Slim_V_P_TW_En	BOOL	W	PTR-Instrument			V_P_TW_OnOff			F			
+871	Slim_V_N_TW_En	BOOL	W	PTR-Instrument			V_N_TW_OnOff			F			
+872	Slim_V_P_TWX_En	BOOL	W	PTR-Instrument			V_P_TWX_OnOff			F			
+873	Slim_V_N_TWX_En	BOOL	W	PTR-Instrument			V_N_TWX_OnOff			F			
+874	Slim_V_SGS_En	BOOL	W	PTR-Instrument			V_SGS_OnOff			F			
+875	Slim_V_SGD_En	BOOL	W	PTR-Instrument			V_SGD_OnOff			F			
+876	Slim_V_IG_En	BOOL	W	PTR-Instrument			V_IG_OnOff			F			
+877	Slim_V_TG_En	BOOL	W	PTR-Instrument			V_TG_OnOff			F			
+878	Slim_V_LGS_En	BOOL	W	PTR-Instrument			V_LGS_OnOff			F			
+879	Slim_V_LGD_En	BOOL	W	PTR-Instrument			V_LGD_OnOff			F			
+880	Slim_V_TGD_En	BOOL	W	PTR-Instrument			V_TGD_OnOff			F			
+881	Slim_V_Guard_TGS_En	BOOL	W	PTR-Instrument			V_Guard_OnOff			F			
+882	DPS_Uso_NegOnOff	BOOL	W	PTR-Instrument			Uso_OnOff_Neg			F			
