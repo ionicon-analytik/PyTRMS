@@ -32,6 +32,42 @@ def dump_transmission_txt(fp, masses, values):
     fp.write(separator.join(map(formatter, values)) + newline)
 
 
+def extract_add_data(sd, scope, kind=None):
+    import pandas as pd
+
+    section = sd.add_data[scope]  # may raise KeyError!
+    if kind:
+        suffix = '_' + kind
+        name = scope + '_' + kind
+        return pd.Series({
+                x.name[:-4]: x.value for x in section if x.name.endswith(suffix)
+            }, name=name)
+    else:
+        return pd.Series({
+                x.name: x.value for x in section
+            }, name=scope)
+
+
+def vmr_rate(u_drift, p_drift, T_drift_degC, drift_tube_length_cm = 9.3):
+    # these values *differ* from the manual, but conform to the IoniTOF calculation:
+    K_0 = 2.80      # cm^2 / Vs
+    V_0 = 22400     # cm^3
+    p_0 = 1013      # mbar
+
+    N_A = 6.022e23
+    T_0 = 273.15    # K
+    c = 1e9 * K_0 * V_0 / (N_A * 1e-9)   # with [k-rate] = 10^-9 cm^2 / s
+
+    L_2 = drift_tube_length_cm * drift_tube_length_cm   # cm^2
+    T_drift = T_drift_degC + 273.15
+    T_T0   = T_drift / T_0
+    T_T0_2 = T_T0 * T_T0
+    p_p0   = p_drift / p_0
+    p_p0_2 = p_p0 * p_p0
+
+    return (c / L_2) * (u_drift * T_T0_2 / p_p0_2)
+
+
 def parse_presets_file(presets_file):
     '''Load a `presets_file` as XML-tree and interpret the "OP_Mode" of this `Composition`.
 

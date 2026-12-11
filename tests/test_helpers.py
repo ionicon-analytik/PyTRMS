@@ -1,4 +1,15 @@
-from pytrms.helpers import parse_presets_directory
+"""
+Test of module pytrms.helpers
+
+"""
+import logging
+
+import pytest
+
+from pytrms.helpers import (
+        parse_presets_directory,
+        vmr_rate,
+    )
 
 
 def test_parse_presets_directory(tmp_path):
@@ -26,3 +37,13 @@ def test_parse_presets_directory(tmp_path):
         'DPS_Pdrift_Ctrl_Val': 2.3,
         'DPS_Pdrift_Ctrl_OnOff': True,
     }
+
+
+def test_vmr_rate_calculation_has_not_changed():
+    # values computed in v1.0.2
+    # these are not tested against aspect
+    # although the calculation is copied from there:
+    assert 117138.5614525661  == vmr_rate(u_drift=300, p_drift=2.3, T_drift_degC=80.0, drift_tube_length_cm=9.3)
+    assert 125570.02935549847 == vmr_rate(u_drift=456, p_drift=2.7, T_drift_degC=75.0, drift_tube_length_cm=9.3)
+    assert 203800.9352403277  == vmr_rate(u_drift=456, p_drift=2.7, T_drift_degC=75.0, drift_tube_length_cm=7.3)
+
