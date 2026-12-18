@@ -69,9 +69,9 @@ ID	Name	DataType	Access	ServerName	LVWriteQueueName	SharedVariable	PrettyName	Un
 67	MPV_Dir_1	U8		PTR-Instrument	PTR_Write		MPV Dir			T	0	9	
 68	MPV_Dir_2	U8		PTR-Instrument	PTR_Write		MPV Dir2			T	0	9	
 69	MPV_Dir_3	U8		PTR-Instrument	PTR_Write		MPV Dir3			T	0	9	
-70	MPV_1	I32		PTR-Instrument	PTR_Write		MPValve1			T	0	9	
-71	MPV_2	I32		PTR-Instrument	PTR_Write		MPValve2			T	0	9	
-72	MPV_3	I32		PTR-Instrument	PTR_Write		MPValve3			T	0	9	
+70	MPV_1	I32	RW	PTR-Instrument	PTR_Write		MPValve1			T	0	9	
+71	MPV_2	I32	RW	PTR-Instrument	PTR_Write		MPValve2			T	0	9	
+72	MPV_3	I32	RW	PTR-Instrument	PTR_Write		MPValve3			T	0	9	
 73	DPS_Uf	DBL	RW	PTR-Instrument	PTR_Write		Uf	V		F	0	180	
 74	DPS_U1	DBL	RW	PTR-Instrument	PTR_Write		UF1	V		F	0	35	
 75	DPS_U2	DBL	RW	PTR-Instrument	PTR_Write		UF2	V		F	0	35	
