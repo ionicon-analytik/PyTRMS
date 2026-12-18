@@ -2,13 +2,28 @@
 Test of module pytrms.helpers
 
 """
+import io
 import logging
 
 import pytest
 
 from pytrms.helpers import (
+        dump_transmission_txt,
         parse_presets_directory,
         vmr_rate,
+    )
+
+
+def test_dump_transmission_txt_uses_dos_line_endings():
+    raw_file = io.BytesIO()
+    fp = io.TextIOWrapper(raw_file, newline='\r\n')
+
+    dump_transmission_txt(fp, [21, 22.5], [0.1, 1])
+    fp.flush()
+
+    assert raw_file.getvalue() == (
+        b'21.000000\t22.500000\r\n'
+        b'0.100000\t1.000000\r\n'
     )
 
 

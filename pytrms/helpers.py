@@ -20,7 +20,7 @@ def convert_labview_to_posix(lv_time_utc, utc_offset_sec):
 def dump_transmission_txt(fp, masses, values):
     '''Dump the given `masses` and corresponding `values` into an open file `fp`.
 
-    This is readable by the PTR-MS Viewer.
+    This is readable by the PTR-MS Viewer and the Viewer can export this format.
     '''
     if not len(masses) or len(masses) != len(values):
         raise ValueError("transmission.txt: given masses and values must be of equal length")
@@ -28,6 +28,8 @@ def dump_transmission_txt(fp, masses, values):
     formatter = lambda x: f'{x:.06f}'
     separator = '\t'
     newline = '\r\n'
+    if hasattr(fp, 'reconfigure'):
+        fp.reconfigure(newline='')
     fp.write(separator.join(map(formatter, masses)) + newline)
     fp.write(separator.join(map(formatter, values)) + newline)
 
